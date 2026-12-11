@@ -12,8 +12,6 @@ O projeto consiste em uma visual novel e um site educativo voltados à traduçã
 
 Jogo narrativo interativo no qual o jogador acompanha a trajetória de Tiago, conhece a história da comunidade e participa de decisões que contribuem para a compreensão dos conceitos apresentados.
 
-[Acessar o jogo](https://juliane-naira.itch.io/conjunto-palmeiras)
-
 ### Site educativo — Por que somos pobres?
 
 Material complementar que apresenta a história do Conjunto Palmeiras, explicações sobre tecnologias sociais, recursos interativos, perguntas frequentes sobre o Banco Palmas e um quiz educativo.
