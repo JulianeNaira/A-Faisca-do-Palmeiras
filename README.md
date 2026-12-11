@@ -17,6 +17,7 @@ Jogo narrativo interativo no qual o jogador acompanha a trajetória de Tiago, co
 ### Site educativo — Por que somos pobres?
 
 Material complementar que apresenta a história do Conjunto Palmeiras, explicações sobre tecnologias sociais, recursos interativos, perguntas frequentes sobre o Banco Palmas e um quiz educativo.
+[Acessar o site educativo](https://julianenaira.github.io/A-Faisca-do-Palmeiras/)
 
 ## Integrantes
 
