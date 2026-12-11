@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por que somos pobres? O bairro que criou a própria moeda e a própria energia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#0e3b2e; --muted:#47645a; --sun:#ffc629; --sea:#1f6fb2;
+  --leaf:#1d7a55; --line:#cfe0d8; --soft:#eef6f1; --alert:#c8371f;
+  --hero-bg:#ffc629; --hero-ink:#0e3b2e; --on-sea:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b241c; --ink:#eef6f1; --muted:#a9c4b8; --sea:#7bb8ee;
+    --leaf:#5fd0a0; --line:#24493c; --soft:#12332a; --alert:#ff8a73; --on-sea:#0b241c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b241c; --ink:#eef6f1; --muted:#a9c4b8; --sea:#7bb8ee;
+  --leaf:#5fd0a0; --line:#24493c; --soft:#12332a; --alert:#ff8a73; --on-sea:#0b241c;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+img,svg{max-width:100%}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--sea); outline-offset:3px}
+.wrap{max-width:44rem; margin:0 auto; padding:0 1.25rem}
+
+/* Topo */
+.hero{background:var(--hero-bg); color:var(--hero-ink)}
+.hero :focus-visible{outline-color:var(--hero-ink)}
+.menu{display:flex; gap:.4rem; overflow-x:auto; padding:1rem 1.25rem; max-width:60rem; margin:0 auto}
+.menu a{
+  flex:none; color:var(--hero-ink); text-decoration:none; font-weight:600; font-size:.95rem;
+  padding:.35rem .8rem; border:2px solid var(--hero-ink); border-radius:999px;
+}
+.menu a:hover{background:var(--hero-ink); color:var(--hero-bg)}
+.hero-in{max-width:60rem; margin:0 auto; padding:2.5rem 1.25rem 3.5rem}
+h1{
+  font-size:clamp(3.2rem,15vw,9rem); line-height:.9; font-weight:800; letter-spacing:-.03em;
+  margin:0 0 1.5rem; max-width:9ch;
+}
+.lead{font-size:clamp(1.15rem,2.6vw,1.45rem); line-height:1.4; max-width:34ch; margin:0 0 1.75rem}
+.btn{
+  font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:.6rem;
+  padding:.8rem 1.2rem; background:var(--hero-ink); color:var(--hero-bg);
+}
+.answer{margin-top:1.5rem; max-width:30rem; border-left:6px solid var(--hero-ink); padding-left:1rem}
+.answer p{margin:0}
+.answer .quote{font-size:clamp(1.4rem,4vw,2rem); font-weight:700; line-height:1.15}
+.answer .who{margin-top:.6rem; font-size:.95rem}
+
+/* Seções */
+section{padding:3.5rem 0; border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,6vw,2.9rem); line-height:1.05; font-weight:800; letter-spacing:-.02em; margin:0 0 1rem; max-width:18ch}
+h3{font-size:1.2rem; line-height:1.25; margin:0 0 .3rem; font-weight:700}
+p{margin:0 0 1rem}
+.note{color:var(--muted); font-size:.95rem}
+
+/* Linha do tempo */
+.tl{list-style:none; margin:2rem 0 0; padding:0; border-left:6px solid var(--sea)}
+.tl li{position:relative; padding:0 0 2rem 1.4rem}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{
+  content:""; position:absolute; left:-13px; top:.55rem; width:20px; height:20px;
+  border-radius:50%; background:var(--sun); border:4px solid var(--ink);
+}
+.tl .when{display:block; font-size:1.9rem; font-weight:800; line-height:1.1; letter-spacing:-.02em}
+.tl p{margin:.3rem 0 0}
+
+/* Dinheiro */
+.switch{display:inline-flex; border:2px solid var(--ink); border-radius:.6rem; overflow:hidden; margin:1rem 0}
+.switch button{
+  font:inherit; font-weight:700; padding:.6rem 1rem; border:0; cursor:pointer;
+  background:transparent; color:var(--ink);
+}
+.switch button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.flow{background:var(--soft); border-radius:1rem; padding:1.25rem}
+.flow svg{display:block; width:100%; height:auto; max-width:26rem; margin:0 auto}
+.flow p{margin:1rem 0 0}
+.steps{list-style:none; padding:0; margin:1.5rem 0; display:grid; gap:.9rem; counter-reset:s}
+@media (min-width:40rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s; border:2px solid var(--ink); border-radius:.9rem; padding:1rem; background:var(--bg)}
+.steps li::before{content:counter(s); display:block; font-weight:800; font-size:1.6rem; color:var(--leaf); line-height:1}
+.steps p{margin:.2rem 0 0; font-size:.98rem}
+.rules{padding-left:1.2rem; margin:0 0 1rem}
+.rules li{margin-bottom:.35rem}
+
+/* Comparação */
+.versus{display:grid; gap:1rem; margin:1.5rem 0}
+@media (min-width:40rem){.versus{grid-template-columns:1fr 1fr}}
+.versus div{border-radius:1rem; padding:1.1rem}
+.versus .out{background:var(--soft)}
+.versus .in{background:var(--sun); color:var(--hero-ink)}
+.versus p{margin:0}
+
+/* Dados */
+.bars{margin:1.5rem 0}
+.bar{margin-bottom:1rem}
+.bar span{display:block; font-weight:600}
+.bar i{display:block; height:1.6rem; border-radius:.3rem; background:var(--sea); margin-top:.3rem}
+.bar.low i{width:17.6%; background:var(--alert)}
+.bar.high i{width:100%}
+.facts{list-style:none; padding:0; margin:1.5rem 0; display:grid; gap:1rem}
+@media (min-width:40rem){.facts{grid-template-columns:repeat(3,1fr)}}
+.facts li{border-top:6px solid var(--sun); padding-top:.7rem}
+.facts b{display:block; font-size:2.4rem; line-height:1; font-weight:800; letter-spacing:-.02em}
+.facts span{font-size:.98rem}
+
+/* Sol */
+.solar{background:var(--hero-bg); color:var(--hero-ink); border-bottom:0}
+.solar a{color:var(--hero-ink)}
+.solar .note{color:var(--hero-ink)}
+.solar blockquote{margin:1.5rem 0; font-size:clamp(1.5rem,5vw,2.3rem); font-weight:800; line-height:1.1; letter-spacing:-.02em}
+.solar blockquote footer{font-size:.95rem; font-weight:400; letter-spacing:0; margin-top:.6rem}
+
+/* Quiz */
+.q{margin:0 0 2rem; padding:0; border:0}
+.q legend{font-weight:700; font-size:1.2rem; line-height:1.25; padding:0; margin-bottom:.7rem}
+.q button{
+  display:block; width:100%; text-align:left; font:inherit; cursor:pointer;
+  padding:.75rem 1rem; margin-bottom:.5rem; border-radius:.6rem;
+  border:2px solid var(--line); background:var(--bg); color:var(--ink);
+}
+.q button:hover:not(:disabled){border-color:var(--ink)}
+.q button:disabled{cursor:default; opacity:1}
+.q button.right{border-color:var(--leaf); background:var(--soft); font-weight:700}
+.q button.wrong{border-color:var(--alert)}
+.q .why{margin:.5rem 0 0; padding-left:.9rem; border-left:4px solid var(--leaf)}
+.score{font-size:1.3rem; font-weight:700}
+.btn2{font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:.6rem; padding:.7rem 1.1rem; background:var(--ink); color:var(--bg)}
+
+/* Perguntas */
+.ask label{display:block; font-weight:700; margin-bottom:.4rem}
+.ask input{width:100%; font:inherit; font-size:1.1rem; padding:.8rem 1rem; border:2px solid var(--ink); border-radius:.6rem; background:var(--bg); color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:.4rem; margin:.9rem 0 1.4rem}
+.chips button{font:inherit; font-size:.95rem; font-weight:600; cursor:pointer; padding:.35rem .8rem; border-radius:999px; border:2px solid var(--line); background:var(--bg); color:var(--ink)}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed="true"]{border-color:var(--ink); background:var(--ink); color:var(--bg)}
+.found{font-weight:700; margin:0 0 .6rem}
+.qa{border:2px solid var(--line); border-radius:.8rem; margin-bottom:.6rem; background:var(--bg)}
+.qa[open]{border-color:var(--ink)}
+.qa summary{cursor:pointer; font-weight:700; padding:.8rem 1rem; line-height:1.3}
+.qa p{margin:0; padding:0 1rem .9rem}
+.qa .num{color:var(--muted); font-size:.9rem}
+
+footer.end{padding:2.5rem 0 3rem}
+.names{list-style:none; padding:0; margin:0 0 1rem; font-size:1.3rem; font-weight:700}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:no-preference){
+  .answer{animation:up .35s ease-out}
+  @keyframes up{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="menu" aria-label="Seções do site">
+    <a href="#bairro">O bairro</a>
+    <a href="#moeda">A moeda</a>
+    <a href="#tecnologia">Tecnologia social</a>
+    <a href="#energia">Energia</a>
+    <a href="#palmasolar">PalmaSolar</a>
+    <a href="#perguntas">Perguntas</a>
+    <a href="#jogo">O jogo</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+  <div class="hero-in">
+    <h1>Por que somos pobres?</h1>
+    <p class="lead">Nos anos 1990, os moradores do Conjunto Palmeiras, na periferia de Fortaleza, se fizeram essa pergunta. A resposta virou um banco, uma moeda e, quase 30 anos depois, uma usina de energia solar.</p>
+    <button class="btn" id="reveal" aria-expanded="false" aria-controls="answer">Ver a resposta deles</button>
+    <div class="answer" id="answer" hidden>
+      <p class="quote">“Porque tudo o que a gente consome, a gente compra fora do bairro.”</p>
+      <p class="who">Joaquim Melo, do Banco Palmas, em palestra de 2026.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="bairro">
+  <div class="wrap">
+    <h2>Um bairro que começou com uma expulsão</h2>
+    <p>O Conjunto Palmeiras não nasceu de um plano. Nasceu de famílias tiradas de onde moravam e deixadas num lugar onde não havia nada. O que veio depois foi construído por elas, uma briga de cada vez.</p>
+    <ol class="tl">
+      <li>
+        <span class="when">Há cerca de 50 anos</span>
+        <h3>Expulsos da beira do mar</h3>
+        <p>Famílias de pescadores que viviam na orla de Fortaleza são removidas durante a ditadura militar. Elas são levadas em caçambas para um terreno alagadiço no sul da cidade, sem água, luz, esgoto ou transporte. No começo, moram em barracas de lona.</p>
+      </li>
+      <li>
+        <span class="when">1988</span>
+        <h3>O ultimato</h3>
+        <p>Depois de anos de passeatas sem resultado, os moradores dão 15 dias para o governo começar as obras. Senão, dizem, vão explodir a adutora que abastece Fortaleza. Eles não tinham como fazer isso de verdade, mas no dia marcado o bairro amanhece cercado pela polícia. Ninguém recua, e o governador se compromete com a obra.</p>
+      </li>
+      <li>
+        <span class="when">1990 a 1995</span>
+        <h3>O canal feito pelos moradores</h3>
+        <p>O bairro já tem 26 organizações populares. A associação de moradores recebe o dinheiro da obra do canal de drenagem, acompanha os técnicos e presta contas em público. São quase 1,7 km de canal em cinco anos. Aprender a decidir junto acaba sendo tão importante quanto o próprio canal.</p>
+      </li>
+      <li>
+        <span class="when">1997</span>
+        <h3>Urbanizado, mas mais pobre</h3>
+        <p>Com o bairro arrumado chegam as contas de luz, água, esgoto e IPTU. Muitos dos que lutaram pelo canal não conseguem pagar e precisam se mudar. Os moradores fazem 45 reuniões naquele ano para descobrir como gerar renda ali mesmo.</p>
+      </li>
+      <li>
+        <span class="when">Janeiro de 1998</span>
+        <h3>Nasce o Banco Palmas</h3>
+        <p>Numa assembleia, uma moradora mais velha sugere que o bairro tenha um cartão próprio, para as pessoas comprarem ali mesmo. Surge o PalmaCard, um cartão de crédito popular, e com ele a primeira experiência brasileira de moeda social comunitária.</p>
+      </li>
+      <li>
+        <span class="when">2014</span>
+        <h3>A moeda vira digital</h3>
+        <p>O bairro cria o PalmasLab, um laboratório tocado por jovens da comunidade, e a plataforma E-dinheiro, que leva as moedas sociais para o celular.</p>
+      </li>
+      <li>
+        <span class="when">2025</span>
+        <h3>A usina solar do bairro</h3>
+        <p>Começa o PalmaSolar, que junta energia solar comunitária e moeda social.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="moeda">
+  <div class="wrap">
+    <h2>A moeda que não sai do bairro</h2>
+    <p>Os moradores perceberam que o problema não era só ganhar pouco. O dinheiro que entrava no bairro saía na primeira compra, porque quase tudo era comprado fora. E nenhum banco emprestava para quem queria produzir ali.</p>
+    <p>Veja a diferença:</p>
+
+    <div class="switch" role="group" aria-label="Onde o dinheiro é gasto">
+      <button type="button" data-flow="out" aria-pressed="true">Comprando fora</button>
+      <button type="button" data-flow="in" aria-pressed="false">Comprando no bairro</button>
+    </div>
+    <div class="flow" aria-live="polite">
+      <svg viewBox="0 0 320 180" role="img" aria-labelledby="flowtitle">
+        <title id="flowtitle">Esquema do caminho do dinheiro</title>
+        <circle cx="130" cy="90" r="78" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+        <text x="130" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">bairro</text>
+        <g id="g-out">
+          <circle cx="110" cy="95" r="14" fill="#ffc629" stroke="currentColor" stroke-width="3"/>
+          <path d="M130 95 H290" stroke="#c8371f" stroke-width="5" fill="none"/>
+          <path d="M280 83 L302 95 L280 107 Z" fill="#c8371f"/>
+          <text x="262" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">para fora</text>
+        </g>
+        <g id="g-in" hidden>
+          <circle cx="130" cy="52" r="14" fill="#ffc629" stroke="currentColor" stroke-width="3"/>
+          <circle cx="90" cy="122" r="14" fill="#ffc629" stroke="currentColor" stroke-width="3"/>
+          <circle cx="170" cy="122" r="14" fill="#ffc629" stroke="currentColor" stroke-width="3"/>
+          <path d="M118 68 L98 104" stroke="#1d7a55" stroke-width="5" fill="none"/>
+          <path d="M108 122 H152" stroke="#1d7a55" stroke-width="5" fill="none"/>
+          <path d="M162 104 L142 68" stroke="#1d7a55" stroke-width="5" fill="none"/>
+        </g>
+      </svg>
+      <p id="flowtext">O dinheiro entra no bairro como salário e vai embora na primeira compra. Quem ganha com ela é uma empresa de fora.</p>
+    </div>
+    <p class="note">Esquema simplificado, só para mostrar a ideia.</p>
+
+    <h3>Como funciona uma moeda social</h3>
+    <ul class="rules">
+      <li>Cada unidade vale exatamente 1 real e pode ser trocada por real.</li>
+      <li>Ela só circula no território: é aceita no comércio do bairro.</li>
+      <li>O que ela rende é reinvestido no próprio bairro.</li>
+      <li>Quem cuida dela é um banco comunitário, gerido pelos moradores.</li>
+    </ul>
+    <p>O banco comunitário também empresta dinheiro de um jeito diferente. Em vez de depender só de documentos, ele se apoia na confiança: os vizinhos conhecem quem está pedindo o crédito.</p>
+
+    <h3>Do cartão ao celular</h3>
+    <ol class="steps">
+      <li><h3>PalmaCard</h3><p>Um cartão de crédito popular, que só valia nas lojas do bairro.</p></li>
+      <li><h3>Moeda de papel</h3><p>Cédulas feitas pela própria comunidade, com a identidade do lugar.</p></li>
+      <li><h3>E-dinheiro</h3><p>Desde 2014, uma plataforma digital com cartão e pagamento por aproximação.</p></li>
+    </ol>
+    <p>A ideia se espalhou. Hoje a Rede Brasileira de Bancos Comunitários e Municipais reúne 182 bancos, cada um com a moeda do seu lugar.</p>
+  </div>
+</section>
+
+<section id="tecnologia">
+  <div class="wrap">
+    <h2>Tecnologia não é só máquina</h2>
+    <p>Quando se fala em tecnologia, a gente pensa em celular e aplicativo. Mas uma moeda também é uma tecnologia: alguém a inventou para resolver um problema. A do Conjunto Palmeiras tem um nome específico, <strong>tecnologia social</strong>.</p>
+    <div class="versus">
+      <div class="out">
+        <h3>O jeito mais comum</h3>
+        <p>Especialistas vêm de fora, analisam o problema e implantam uma solução pronta, sem perguntar a quem vive ali.</p>
+      </div>
+      <div class="in">
+        <h3>Tecnologia social</h3>
+        <p>A solução é criada junto com a população, que passa a ser dona dela. O objetivo é incluir pessoas e melhorar a vida no lugar.</p>
+      </div>
+    </div>
+    <p>O canal de drenagem, o banco, a moeda e a usina solar seguem essa lógica. Em todos eles, os moradores decidiram, fiscalizaram e discordaram dos técnicos quando acharam necessário.</p>
+    <p>Para a autora da pesquisa, isso mostra que nenhuma tecnologia é neutra: o jeito como ela é feita define quem pode usar e quem fica de fora.</p>
+  </div>
+</section>
+
+<section id="energia">
+  <div class="wrap">
+    <h2>Ter luz não é o mesmo que poder pagar por ela</h2>
+    <p>Quase todas as casas do Brasil têm energia elétrica: 99%, segundo o IBGE. Mesmo assim, muita gente vive em <strong>pobreza energética</strong>. Isso acontece quando a família não tem acesso à energia ou quando a conta pesa tanto que ela precisa cortar outras coisas para pagar.</p>
+
+    <h3>Quanta energia cada pessoa usa por ano</h3>
+    <div class="bars">
+      <div class="bar low"><span>Renda mais baixa: 370 kWh, parecido com o Marrocos</span><i></i></div>
+      <div class="bar high"><span>Renda mais alta: mais de 2.100 kWh, parecido com o Japão</span><i></i></div>
+    </div>
+    <p class="note">Dados de 2019 da Empresa de Pesquisa Energética (EPE), citados na pesquisa.</p>
+
+    <ul class="facts">
+      <li><b>11,4%</b><span>da população brasileira vive em pobreza energética. No Norte, são 18,5%.</span></li>
+      <li><b>36%</b><span>das famílias gastam quase metade da renda com luz e combustível para cozinhar.</span></li>
+      <li><b>22%</b><span>dos brasileiros já reduzem a comida para conseguir pagar a conta de luz.</span></li>
+    </ul>
+
+    <h3>A lei que deixou vizinhos dividirem o sol</h3>
+    <p>Painel solar é simples de instalar, mas caro para uma família de baixa renda. Três mudanças nas regras abriram caminho para as comunidades:</p>
+    <ol class="tl">
+      <li>
+        <span class="when">2012</span>
+        <p>Quem gera a própria energia pode mandar a sobra para a rede e receber créditos na conta de luz.</p>
+      </li>
+      <li>
+        <span class="when">2015</span>
+        <p>Surge a geração compartilhada: vários consumidores podem se juntar e dividir a energia de uma mesma usina.</p>
+      </li>
+      <li>
+        <span class="when">2022</span>
+        <p>A Lei 14.300 transforma essas regras em lei e inclui as associações entre os grupos que podem gerar energia juntos.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="palmasolar" class="solar">
+  <div class="wrap">
+    <h2>PalmaSolar: a usina do bairro</h2>
+    <blockquote>
+      “Deus deu o sol pra todo mundo, eu posso produzir minha energia.”
+      <footer>Joaquim Melo, contando a história do Conjunto Palmeiras.</footer>
+    </blockquote>
+    <p>O PalmaSolar começou em 2025. É uma usina de energia solar comunitária, organizada como associação e ligada à moeda social do bairro. A proposta tem três objetivos: baixar o custo da energia, fortalecer o comércio local e deixar os moradores decidirem sobre a energia que usam.</p>
+    <p>A primeira etapa da usina foi inaugurada em abril de 2025 e a terceira, em maio de 2026. No Natal de 2025, a rua do Banco Palmas foi iluminada com a energia da associação.</p>
+    <p>É a mesma lógica do banco: em vez de só consumir o que vem de fora, o bairro produz.</p>
+    <p class="note">A pesquisa que deu origem a este site ainda está em andamento. Os capítulos que explicam o funcionamento da usina por dentro ainda estão sendo escritos. Para saber mais, visite <a href="https://palmasolar.org/" target="_blank" rel="noopener">palmasolar.org</a>.</p>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2>Pergunte ao Banco Palmas</h2>
+    <p>Em mais de mil cursos, oficinas e palestras, a equipe do Banco Palmas ouviu as mesmas dúvidas muitas vezes. Ela reuniu as 100 mais frequentes num livreto. Escreva a sua pergunta e veja as mais parecidas, com um resumo de cada resposta.</p>
+    <div class="ask">
+      <label for="askbox">Sua pergunta</label>
+      <input id="askbox" type="search" autocomplete="off" placeholder="Ex.: quanto vale uma palma?">
+    </div>
+    <div class="chips" id="askcats" role="group" aria-label="Ver perguntas por assunto"></div>
+    <div id="askout" aria-live="polite"></div>
+    <p class="note">As respostas são resumos, em linguagem nossa, do livreto <em>Banco Palmas: 100 perguntas mais frequentes</em>, do Instituto Palmas. Ele foi escrito por volta de 2010, quando o banco tinha 12 anos, então os números são daquela época.</p>
+  </div>
+</section>
+
+<section id="jogo">
+  <div class="wrap">
+    <h2>O jogo</h2>
+    <p>Conheça também <strong>Conjunto Palmeiras</strong>, nossa visual novel educativa. Acompanhe a história de Tiago, converse com os moradores e faça escolhas para refletir sobre pobreza energética e organização comunitária.</p>
+    <p><a class="btn2" href="https://juliane-naira.itch.io/conjunto-palmeiras" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Jogar agora</a></p>
+    <p class="note">O jogo abre em uma nova aba, pelo itch.io.</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Teste o que você aprendeu</h2>
+    <p>São cinco perguntas. Escolha uma resposta para ver a explicação.</p>
+    <div id="quizbox"></div>
+    <div id="result" hidden>
+      <p class="score" id="scoretext" role="status"></p>
+      <button class="btn2" type="button" id="again">Refazer o quiz</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="end" id="sobre">
+  <div class="wrap">
+    <h2>Quem fez</h2>
+    <ul class="names">
+      <li>Caio Cruz</li>
+      <li>Juliane Naira</li>
+      <li>Brenda Batista</li>
+    </ul>
+    <p>Trabalho da disciplina Computadores e Sociedade, a partir de uma proposta do LabIS: adaptar um tema de pesquisa para um público fora da universidade. Este site foi pensado para estudantes do ensino médio.</p>
+    <p class="note">Baseado em: SILVA, Joana Yglesias e. <em>Moedas sociais digitais e energia solar comunitária: examinando tecnologias na construção de uma transição energética justa e comunitária</em>. Dissertação de mestrado em andamento. PESC/COPPE/UFRJ, 2026. Orientador: Luiz Arthur Silva de Faria. Os dados e as falas deste site vêm desse texto.</p>
+    <p class="note">A seção de perguntas se baseia em: INSTITUTO PALMAS. <em>Banco Palmas: 100 perguntas mais frequentes</em>. Fortaleza, c. 2010.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menu: rolagem até a seção
+  document.querySelectorAll('.menu a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'});
+    });
+  });
+
+  // Resposta do topo
+  var rev = document.getElementById('reveal'), ans = document.getElementById('answer');
+  rev.addEventListener('click', function(){
+    var open = ans.hidden;
+    ans.hidden = !open;
+    rev.setAttribute('aria-expanded', String(open));
+    rev.textContent = open ? 'Esconder a resposta' : 'Ver a resposta deles';
+  });
+
+  // Caminho do dinheiro
+  var texts = {
+    out: 'O dinheiro entra no bairro como salário e vai embora na primeira compra. Quem ganha com ela é uma empresa de fora.',
+    'in': 'O dinheiro passa de mão em mão: da cliente para a costureira, da costureira para a mercearia, da mercearia para o pedreiro. Cada compra vira renda de um vizinho.'
+  };
+  document.querySelectorAll('.switch button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-flow');
+      document.querySelectorAll('.switch button').forEach(function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      document.getElementById('g-out').toggleAttribute('hidden', k !== 'out');
+      document.getElementById('g-in').toggleAttribute('hidden', k !== 'in');
+      document.getElementById('flowtext').textContent = texts[k];
+    });
+  });
+
+  // Quiz
+  var qs = [
+    {q:'De onde vieram as primeiras famílias do Conjunto Palmeiras?',
+     o:['Do interior do Ceará, fugindo da seca','Da orla de Fortaleza, de onde foram removidas','De outros estados, em busca de emprego'], a:1,
+     w:'Eram famílias de pescadores que viviam na beira do mar e foram removidas para a periferia.'},
+    {q:'Que resposta os moradores encontraram para “por que somos pobres?”',
+     o:['Porque o bairro ficava longe do centro','Porque faltavam escolas no bairro','Porque quase tudo o que consumiam era comprado fora do bairro'], a:2,
+     w:'O dinheiro entrava e saía logo em seguida. Por isso criaram um banco e uma moeda para ele circular ali.'},
+    {q:'Uma moeda social é uma moeda que…',
+     o:['vale o mesmo que o real e circula só no território','muda de preço todo dia, como uma criptomoeda','substitui o real no país inteiro'], a:0,
+     w:'Ela vale 1 para 1 com o real, pode ser trocada por real e é aceita no comércio do bairro.'},
+    {q:'O que é pobreza energética?',
+     o:['Só a situação de quem mora em casa sem ligação elétrica','Não ter acesso à energia ou não conseguir pagar por ela sem sacrifício','A falta de luz causada por chuva forte'], a:1,
+     w:'Quase todas as casas têm luz, mas 22% dos brasileiros já cortam comida para pagar a conta.'},
+    {q:'O que a regra de 2015 sobre geração compartilhada permitiu?',
+     o:['Que cada pessoa vendesse energia direto para o vizinho','Que a energia solar fosse gratuita para todos','Que vários consumidores se juntassem para dividir a energia de uma mesma usina'], a:2,
+     w:'Foi isso que abriu caminho para usinas comunitárias como o PalmaSolar.'}
+  ];
+  var box = document.getElementById('quizbox'), result = document.getElementById('result');
+  var score = 0, done = 0;
+
+  function build(){
+    box.innerHTML = ''; score = 0; done = 0; result.hidden = true;
+    qs.forEach(function(item, i){
+      var fs = document.createElement('fieldset'); fs.className = 'q';
+      var lg = document.createElement('legend'); lg.textContent = (i+1) + '. ' + item.q; fs.appendChild(lg);
+      var why = document.createElement('p'); why.className = 'why'; why.hidden = true; why.setAttribute('role','status');
+      item.o.forEach(function(txt, j){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+        b.addEventListener('click', function(){
+          var ok = j === item.a;
+          fs.querySelectorAll('button').forEach(function(x, k){
+            x.disabled = true;
+            if(k === item.a) x.classList.add('right');
+          });
+          if(!ok) b.classList.add('wrong');
+          why.textContent = (ok ? 'Isso mesmo. ' : 'Não foi dessa vez. ') + item.w;
+          why.hidden = false;
+          if(ok) score++;
+          done++;
+          if(done === qs.length){
+            var msg = 'Você acertou ' + score + ' de ' + qs.length + '. ';
+            msg += score === qs.length ? 'Gabaritou!' : score >= 3 ? 'Mandou bem.' : 'Vale reler as seções e tentar de novo.';
+            document.getElementById('scoretext').textContent = msg;
+            result.hidden = false;
+          }
+        });
+        fs.appendChild(b);
+      });
+      fs.appendChild(why);
+      box.appendChild(fs);
+    });
+  }
+  document.getElementById('again').addEventListener('click', function(){
+    build();
+    document.getElementById('quiz').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block:'start'});
+  });
+  build();
+})();
+</script>
+<script>
+(function(){
+var CATS={o:'Origem',m:'Moeda Palmas',c:'Crédito e juros',g:'Gestão e equipe',p:'Comunidade',r:'Rede, parceiros e leis',f:'Desafios e futuro'};
+var D=[
+[1,'o','Quem criou o Banco Palmas?','Não houve um único criador. Cinco lideranças da associação de moradores organizaram a ideia em 1997, quando famílias começaram a vender suas casas por não conseguir pagar as taxas do bairro recém-urbanizado. O banco nasceu para gerar trabalho e renda ali mesmo.','fundador criador inventou inventor dono ideia surgiu'],
+[2,'o','A ideia foi copiada de outro banco, como o Grameen Bank?','Não. Ela surgiu de dentro do bairro. O livreto fala em 96 reuniões com produtores, comerciantes e moradores. As lideranças, a maioria com ensino fundamental, se inspiraram na teologia da libertação e em livros de Paul Singer sobre cooperativismo.','inspiracao yunus economista copiou modelo'],
+[3,'o','Qual foi o ponto de partida do banco?','A pergunta “por que somos pobres?”. Para responder, os moradores fizeram um mapa da produção e do consumo, perguntando a cada família o que comprava e onde. Descobriram que o bairro gastava R$ 1,2 milhão por mês, quase tudo fora dali. A conclusão foi que o bairro não era pobre por falta de dinheiro, mas porque o perdia.','pobreza pobres comeco inicio motivo mapa consumo'],
+[4,'p','A violência diminuiu no bairro depois do banco?','Segundo o banco, sim, em proporção. Em 1997 o Conjunto Palmeira era apontado como o bairro mais violento de Fortaleza. Por volta de 2010 ainda havia violência, como em outras periferias, mas a situação era melhor.','crime seguranca perigoso'],
+[5,'f','Quais são as maiores dificuldades do banco?','O livreto lista cinco: criar o hábito de valorizar o que é feito no bairro, o pouco acesso das pequenas empresas à tecnologia, conseguir dinheiro para emprestar a juros baixos, profissionalizar a equipe e a falta de políticas públicas e de apoio do governo.','problemas obstaculos dificil'],
+[6,'o','O que é um banco comunitário?','É um serviço financeiro solidário, criado e gerido por uma comunidade. Funciona em rede com outros bancos do mesmo tipo e existe para reorganizar a economia do lugar e gerar trabalho e renda.','definicao significado conceito significa'],
+[7,'o','O que o modelo do Banco Palmas tem de novo?','Ele junta quatro coisas ao mesmo tempo: crédito para produzir, crédito para consumir em moeda social, serviços bancários como pagar contas e receber aposentadoria, e o controle da comunidade sobre o que o banco faz.','inovacao diferente novidade correspondente bancario'],
+[8,'r','O Banco Central permite a moeda social?','No começo houve incompreensão, e o banco chegou a ser processado. Depois o Banco Central passou a tratar os bancos comunitários como parceiros e, em novembro de 2009, assinou com o Ministério do Trabalho um acordo para criar regras para eles e para as moedas sociais.','legal lei proibido permitido governo ilegal crime autorizado'],
+[9,'o','Como foram os primeiros seis meses?','Difíceis. Não havia dinheiro nem para os custos básicos, os comerciantes estavam inseguros e a equipe era toda voluntária. Os primeiros apoios vieram de organizações internacionais e de um órgão da Prefeitura de Fortaleza, que pagou dois estagiários e um curso.','inicio comeco primeiro ano'],
+[10,'o','De onde veio o primeiro dinheiro do banco?','De um empréstimo de R$ 2.000 de uma ONG local, a Cearah Periferia, pago em oito meses. A prefeitura e o governo do estado tinham recusado o pedido de apoio.','recursos iniciais capital verba financiamento'],
+[11,'o','Quando o Banco Palmas começou?','Em 20 de janeiro de 1998, na sede da associação de moradores. Na festa de inauguração foram distribuídos 20 cartões PalmaCard, somando R$ 500, e outros R$ 1.500 foram emprestados a cinco produtores e comerciantes. No dia seguinte o banco não tinha mais dinheiro em caixa.','data ano inauguracao fundacao fundado criado nasceu'],
+[12,'c','Os pequenos negócios do bairro conseguem concorrer com grandes empresas?','Depende do setor. No comércio e nos serviços a concorrência é pequena. Na produção é dura, porque os produtos das grandes indústrias chegam muito baratos às prateleiras da periferia.','concorrencia competir industria fabrica'],
+[13,'c','Quais negócios financiados pelo banco cresceram mais?','Os de comércio e serviços, que enfrentam menos concorrência e exigem menos tecnologia. Na produção, o destaque é a confecção Palma Fashion.','empresas sucesso lojas empreendimentos'],
+[14,'f','Qual foi a maior frustração do banco?','O banco prefere chamar de desafio: as empresas financiadas continuavam produzindo de forma artesanal. Sem tecnologia e inovação, dificilmente sobrevivem por muito tempo.','erro fracasso decepcao tecnologia'],
+[15,'m','Como funciona a moeda Palmas?','Uma palma vale um real, e para cada palma em circulação há um real guardado no banco. Por volta de 2010, 240 negócios do bairro aceitavam a moeda e davam de 5% a 10% de desconto. Os comerciantes cadastrados podem trocar palmas por reais para repor o estoque.','dinheiro nota cedula valor vale quanto lastro desconto social'],
+[16,'m','Para que serve a moeda Palmas?','Para fazer o dinheiro circular no bairro. Quem tem reais pode gastar em qualquer lugar. Quem tem palmas só pode gastar ali. Assim um morador compra do outro, o comércio se movimenta e surgem mais trabalho e renda.','objetivo finalidade motivo utilidade social'],
+[17,'m','Qualquer morador pode trocar palmas por reais?','Não. Só os negócios cadastrados. O morador é tratado como consumidor, e a ideia é que ele gaste as palmas no bairro.','cambio converter sacar'],
+[18,'m','Como um morador consegue palmas?','De três jeitos: pegando um empréstimo em palmas, sem juros, recebendo salário ou outro pagamento em palmas, ou trocando reais por palmas no banco.','conseguir pegar obter ganhar receber consigo acesso'],
+[19,'m','Se todos já comprassem no bairro, a moeda ainda seria necessária?','Em teoria, não. A moeda existe para estimular a compra local. Mas sem ela nada garante que os reais não voltem a “fugir” do bairro de uma hora para outra.','precisa necessidade compras'],
+[20,'c','A moeda social é a única diferença para o microcrédito comum?','Não. A principal diferença é que o banco reorganiza a economia do bairro, criando uma rede local de quem produz e de quem consome.','diferencial microcredito'],
+[21,'m','Por que a moeda Palmas gera riqueza?','Porque funciona como uma poupança do bairro: ela impede que o dinheiro vá embora. O dinheiro que fica circulando gera renda várias vezes.','riqueza poupanca enriquece'],
+[22,'m','O que o comerciante ganha dando desconto em palmas?','Clientes fiéis. O desconto faz mais moradores trocarem reais por palmas, e quanto mais palmas circulam, mais se compra no comércio do bairro.','loja vantagem lojista lucro'],
+[23,'m','Trocar palmas por reais tem taxa?','Não. A troca é gratuita nos dois sentidos.','cambio custo tarifa cobra gratis'],
+[24,'m','O PalmaCard continuou depois da criação da moeda?','Sim, mas o banco passou a estimular a troca do cartão pela moeda. A compra no cartão virava uma fatura que ficava um mês parada com o comerciante. A moeda pode ser repassada na mesma hora.','cartao credito'],
+[25,'m','Por que o banco permite trocar palmas por reais?','Porque muitos comerciantes precisam comprar fora do bairro para repor o estoque. Sem a troca, eles não aceitariam a moeda.','cambio converter'],
+[26,'c','Muita gente deixa de pagar o empréstimo?','Pouca: de 1% a 3% dos empréstimos atrasavam mais de 90 dias. O banco separa quem não consegue pagar de quem age de má-fé. O primeiro recebe ajuda e renegociação. O segundo tem o nome divulgado na comunidade e, se insistir, registrado no SPC.','inadimplencia calote divida devendo atraso pagam'],
+[27,'c','Divulgar o nome de quem não paga é permitido por lei?','O próprio banco admite que isso contraria o Código de Defesa do Consumidor. Ele argumenta que a regra está no contrato, é explicada antes do empréstimo e só vale para casos comprovados de má-fé.','inadimplente legal expor publico vergonha consumidor'],
+[28,'f','Crescer traz risco para os bancos comunitários?','Sim. O risco é virarem só mais uma instituição de microcrédito e irem deixando de lado a participação e o controle da comunidade.','expansao perigo crescimento'],
+[29,'g','Como o banco é administrado?','Pela própria comunidade, por meio da associação de moradores. Uma equipe de seis pessoas coordena o dia a dia com planilhas, fichas e formulários simples.','gestao administracao manda dirige chefe comanda'],
+[30,'g','Os funcionários do banco são do bairro?','Quase todos: 95%. O banco entende que uma equipe vinda de fora dificultaria a relação com a comunidade.','trabalhadores empregados equipe moradores'],
+[31,'g','Qual a vantagem de ter uma equipe do próprio bairro?','Ela conhece a história e as pessoas, trabalha com compromisso e custa menos. O banco considera isso um dos principais motivos do seu sucesso.','local funcionarios'],
+[32,'g','O banco investe na formação da equipe?','Sim. Mantém um cursinho pré-vestibular gratuito, aberto a qualquer morador, e o curso Consultores Comunitários, de 600 horas.','estudo capacitacao treinamento curso escola'],
+[33,'p','Como o banco convenceu a comunidade a participar?','Já existia um trabalho de memória das lutas do bairro, que criou identidade com o lugar. O banco explicou o projeto com vídeos, cartilhas, cordéis, fotonovelas e programas na rádio comunitária.','aderir adesao moradores confianca convencer'],
+[34,'p','Todo mundo no bairro aceita o banco?','Não. O bairro tinha 32 mil habitantes por volta de 2010. Há quem não conheça o banco ou desconfie dele, mas muita gente participa e valoriza.','aceitacao populacao habitantes desconfianca'],
+[35,'p','Os comerciantes tinham medo de aceitar a moeda?','No começo, sim. Temiam ficar no prejuízo se a moeda deixasse de ser aceita de repente. A saída foi começar com poucos comerciantes e crescer aos poucos.','lojas receio risco prejuizo lojistas'],
+[36,'p','A comunidade aceitou bem as regras do banco?','Demorou. No início, os moradores não entendiam por que o banco negava crédito a pessoas queridas que não tinham como pagar. Com o tempo ficou claro que o dinheiro emprestado precisa voltar.','regras negar credito'],
+[37,'p','O banco enfraqueceu as lutas da associação de moradores?','Ficou essa sensação. Em 1997 a associação decidiu que a prioridade dos dez anos seguintes seria o desenvolvimento econômico, e as outras lutas pareceram ficar em segundo plano.','movimento luta politica'],
+[38,'g','Qual a relação do banco com a associação de moradores?','A associação criou o banco. Aos 12 anos, movimentando cerca de R$ 10 milhões por ano, o banco decidiu ter gestão e CNPJ próprios, sem romper com a associação.','asmoconp separacao'],
+[39,'g','O banco forma pessoas para levar o modelo a outros lugares?','Sim. Por volta de 2010 planejava um centro de referência para formar técnicos em finanças solidárias para todo o Brasil.','tecnicos multiplicar ensinar'],
+[40,'r','O que é o Instituto Palmas?','Uma organização criada pela associação de moradores em 2003 para espalhar o modelo, ajudar a criar outros bancos comunitários e ligá-los em rede. Funciona como um guarda-chuva que oferece crédito e serviços bancários a esses bancos.','oscip instituto diferenca'],
+[41,'r','Qual a relação com o Banco Popular do Brasil?','O Banco Popular, depois incorporado ao Banco do Brasil, emprestava dinheiro ao Instituto Palmas (R$ 1,5 milhão em 2009) para virar crédito nos bancos comunitários. Também permitia instalar um ponto de atendimento bancário em cada um deles.','bpb bb parceria oficial'],
+[42,'g','Como convivem os mais velhos e os mais jovens no banco?','Quatro gerações trabalham juntas, dos fundadores da associação aos jovens formados pelo banco. Os mais antigos pedem mais liberdade e os mais novos, mais controle administrativo. O banco trata isso como um desafio permanente.','geracoes juventude idade conflito'],
+[43,'p','Como é a rede do Banco Palmas?','A rede é o bairro: comerciantes, produtores, prestadores de serviço, organizações comunitárias e consumidores. O papel do banco é ligar uns aos outros.','prosumidores conexao organiza'],
+[44,'r','Quais as dificuldades com o banco oficial parceiro?','Um banco oficial precisa seguir as regras do sistema bancário. Ele e o Banco Palmas pensam de forma diferente sobre garantias, risco, atraso de pagamento e sigilo.','bpb problemas popular'],
+[45,'c','De onde vem o dinheiro que o banco empresta?','Começou com R$ 2.000 emprestados de uma ONG e pequenas doações internacionais. Em 2005 veio um contrato de R$ 50 mil com o Banco Popular do Brasil, que chegou a R$ 1,5 milhão, a juros de 1% ao mês. Há também recursos do governo do Ceará e de outra ONG.','recursos fonte capital verba financiamento'],
+[46,'f','Um banco comunitário pode perder a confiança das pessoas?','Pode, principalmente no começo. Ele cria muita expectativa e precisa cumprir o que promete. Se cair em descrédito, dificilmente se recupera.','descredito credibilidade perigo'],
+[47,'r','O modelo já foi levado a outros lugares?','Sim. Por volta de 2010 havia 51 bancos comunitários em 40 municípios brasileiros. O livreto também registra 3.600 na Venezuela, criados com apoio do Instituto Palmas.','outros paises cidades estados existem quantos bancos'],
+[48,'f','O que é o FIB e por que o banco aderiu?','FIB quer dizer Felicidade Interna Bruta. É um indicador criado no Butão que mede, além da renda, coisas como vida comunitária, uso do tempo, escola e lazer. O banco planejava aplicá-lo no bairro em 2010.','felicidade pib indicador'],
+[49,'g','Como funciona o curso Consultores Comunitários?','É um curso de 600 horas, com teoria e prática de economia e finanças solidárias, para moradores que querem atuar no banco. Por volta de 2010, 80% dos funcionários tinham passado por ele.','formacao treinamento jovens'],
+[50,'r','O que é a Rede de Bancos Comunitários?','É a articulação entre todos os bancos comunitários, que trocam experiências e escrevem documentos juntos. Tinha 51 bancos por volta de 2010.','rede brasileira quantos'],
+[51,'c','Quais são os juros do Banco Palmas?','Os mais baixos possíveis. Por volta de 2010 iam de 1% a 3% ao mês, conforme o custo do dinheiro que o banco captava.','taxa juro porcentagem cobra caro'],
+[52,'r','Qual a diferença entre banco comunitário e cooperativa de crédito?','A cooperativa faz parte do sistema financeiro oficial, é regulada pelo Banco Central e pertence aos associados. O banco comunitário fica fora do sistema oficial e não tem dono: é da comunidade toda.','comparacao diferenca dono'],
+[53,'r','Alguém já estudou os resultados do banco?','Sim. Em 2008 o Ministério do Trabalho contratou a Universidade Federal do Ceará para avaliar o impacto do banco, e o estudo foi publicado.','pesquisa cientifica universidade impacto prova funciona'],
+[54,'f','Qual era a meta do Instituto Palmas para os dez anos seguintes?','Conseguir uma lei para os bancos comunitários e chegar a 5.000 bancos, ligados por um grande corredor de comércio solidário.','futuro objetivo plano lei'],
+[55,'c','O banco divulga quem pegou empréstimo?','Sim. Como o banco é de todos, todos podem saber para quem ele empresta. Segundo o banco, isso protege contra fraude e reduz os atrasos.','transparencia nomes sigilo privacidade'],
+[56,'p','Como criar uma cultura de solidariedade numa comunidade?','Devagar e com paciência. O banco usa vídeos, fotonovelas, cartilhas, cordéis, um jornal comunitário gratuito e programas de rádio.','educacao conscientizacao solidaria'],
+[57,'m','Como a economia do bairro se liga à economia de fora?','O banco empresta em reais para comprar o que só existe fora, como máquinas e equipamentos, e em palmas para o que circula dentro do bairro.','externo mercado importacao'],
+[58,'m','E os fornecedores de fora do bairro, como recebem?','Em reais. Alguns poucos aceitam uma parte em palmas e gastam no próprio bairro ou pagam funcionários que moram ali.','fornecedor mercadinho atacado'],
+[59,'m','De onde vêm os reais que garantem a moeda?','De doações e, principalmente, dos reais que os moradores trocam por palmas para aproveitar os descontos do comércio.','lastro garantia reserva'],
+[60,'m','O comércio que aceita palmas paga imposto?','Sim. Paga normalmente, como se todas as vendas fossem em reais.','tributo imposto taxa governo'],
+[61,'r','Alguma prefeitura paga em moeda social?','Sim. O livreto cita São João do Arraial, no Piauí, que pagava parte dos salários dos servidores em moeda social, com base em lei municipal.','governo municipio salario servidores'],
+[62,'r','O que é o Sistema Palmas?','É o conjunto dos bancos comunitários ligados diretamente ao Instituto Palmas, que usam o mesmo fundo de crédito e os mesmos serviços bancários. Eram 42 por volta de 2010.','sistema rede'],
+[63,'r','O que é ser gestor de rede do Banco Popular do Brasil?','É ter contrato para instalar e acompanhar pontos de atendimento desse banco. Por isso o Instituto Palmas podia abrir um ponto em cada banco comunitário.','bpb gestor'],
+[64,'r','Que vantagem a parceria com o Banco Popular trouxe?','Levou serviços bancários a comunidades onde as pessoas viajavam de 20 a 90 km para pagar uma conta. Também ajudou a acompanhar as operações dos bancos, gerou receita com esses serviços e trouxe dinheiro para emprestar.','bpb beneficio parceria'],
+[65,'r','O que é preciso para começar um banco comunitário?','Uma organização comunitária capaz de administrá-lo, uma sala com computador e internet, duas pessoas dedicadas e dinheiro inicial. Em valores de 2010, cerca de R$ 3.000 para garantir a moeda e R$ 30.000 para crédito.','abrir montar fundar criar iniciar meu bairro requisitos'],
+[66,'r','Quais as etapas para criar um banco comunitário?','Quatro: sensibilizar a comunidade, capacitar a equipe local, implantar o banco e consolidar. A implantação costuma ocorrer até três meses depois dos seminários, e a consolidação leva uns seis meses.','abrir montar fundar passos fases tempo'],
+[67,'g','Quantas pessoas trabalham no banco?','Por volta de 2010, seis no Banco Palmas e 24 no Instituto Palmas.','funcionarios equipe tamanho'],
+[68,'c','É preciso devolver todo o empréstimo?','Sim, com juros. O dinheiro precisa voltar para poder ser emprestado a outra pessoa.','pagar devolver obrigatorio'],
+[69,'c','Como o empréstimo é pago? Tem boleto?','Não tinha boleto. A maioria dos clientes abria uma conta sem custo no banco parceiro e pagava por ela.','pagamento parcela conta'],
+[70,'c','As empresas financiadas podem vender fora do bairro?','Podem e devem, porque vender para fora traz dinheiro para dentro. O que o banco desaconselha é comprar fora o que já existe no bairro.','exportar vender fora'],
+[71,'m','As empresas apoiadas só podem vender em palmas?','Não. Vendem em reais e em palmas.','vender aceitar reais'],
+[72,'c','Quem usa o Banco Palmas pode ter conta em outro banco?','Sim. Os clientes são livres para usar outros bancos.','conta cliente outro'],
+[73,'g','Quantos sócios o banco tem?','O Banco Palmas não tem sócios: funciona dentro da associação de moradores e atendia 1.800 famílias por volta de 2010. O Instituto Palmas tinha 30 sócios, a maioria moradores do bairro.','associados familias atendidas clientes dono'],
+[74,'c','Com tantos bancos e financeiras, ainda é preciso um Banco Palmas?','Segundo o banco, sim. Bancos e financeiras só emprestam a quem prova que pode pagar, e os mais pobres ficam de fora. Além disso, o Banco Palmas organiza a economia local e forma lideranças, jovens e mulheres.','necessario financeira comum normal diferenca'],
+[75,'c','Por que o banco não exige que o empréstimo seja em grupo?','O grupo é opcional. Para o crédito individual existe o aval de vizinhança: o banco pergunta aos vizinhos se a pessoa é honesta.','aval solidario garantia fiador vizinhos'],
+[76,'c','Como o banco decide a quem emprestar?','Ele segue o mapa da produção e do consumo, refeito a cada dois anos, para não financiar negócios iguais que concorram entre si. Os juros ficam abaixo dos de mercado e sobem conforme o valor do empréstimo. E usa o aval de vizinhança.','metodologia criterio regras credito'],
+[77,'c','Todo o dinheiro para crédito vem do Banco Popular?','Não. Também vem de uma organização do terceiro setor e do governo do Ceará.','recursos fonte bpb'],
+[78,'c','Como o banco cobra quem atrasa?','Um dia depois do vencimento, o analista visita a pessoa. Com 15 dias, envia uma carta. Depois de um mês sem negociação, avisa os vizinhos e leva o caso ao fórum do bairro. Por último, registra o nome no SPC. Isso só vale para quem não quer pagar nem negociar.','cobranca inadimplencia divida calote devendo atraso'],
+[79,'f','O Banco Palmas se sustenta sozinho?','Por volta de 2010 dizia que sim. Para se manter, um banco comunitário precisava ter em média R$ 300 mil emprestados e fazer 8 mil operações bancárias por mês, o que rendia uns R$ 5 mil mensais.','sustentavel lucro receita sobrevive ganha dinheiro'],
+[80,'c','Como se pega um empréstimo no Banco Palmas?','A pessoa apresenta a ideia de negócio. Um agente visita sua casa ou seu negócio, preenche uma ficha e conversa com os vizinhos. Um comitê analisa o pedido. Se for aprovado, ela assina o contrato e recebe o dinheiro.','pedir dinheiro emprestado credito passos analise conseguir'],
+[81,'p','Qual a importância da cultura para o banco?','Grande. O banco tem um fundo para financiar grupos culturais e mantém a Cia. Bate-Palmas, com estúdio e banda.','arte musica banda'],
+[82,'p','O banco ajuda a vender os produtos do bairro?','Sim: com uma feira mensal de produtores, uma loja solidária e apoio para participar de feiras em outros lugares.','comercializacao feira loja venda'],
+[83,'g','O banco já foi assaltado?','Três vezes em doze anos, segundo o livreto. Um seguro do banco parceiro cobria até R$ 6.000. Acima disso, o prejuízo era do Banco Palmas.','roubo seguranca seguro ladrao'],
+[84,'m','Onde as moedas sociais são fabricadas?','Numa gráfica de segurança em Fortaleza, que produzia as moedas dos 42 bancos do Sistema Palmas.','impressa imprime feita notas cedulas grafica'],
+[85,'m','Já falsificaram a moeda social?','Até 2010, nunca. A nota tem cinco elementos de segurança. E, como só vale no bairro, quem falsificasse teria de gastar ali mesmo, com grande risco de ser descoberto.','falsa falsificar falsificacao seguranca fraude copiar'],
+[86,'f','O bairro corre o risco de se isolar numa economia fechada?','Não, nem é esse o objetivo. Nenhum lugar produz tudo de que precisa. As costureiras do bairro, por exemplo, compram máquinas fora e também vendem para fora.','isolamento fechado mercado externo'],
+[87,'f','Por que os bancos comunitários cresceram enquanto bancos americanos quebravam na crise?','Para o Banco Palmas, porque ele avalia bem a capacidade de pagar e se sente responsável pelo sucesso de quem pega o empréstimo, em vez de estimular o consumo sem limite.','crise 2008 quebrar falencia'],
+[88,'r','Qual é a base legal do Banco Palmas?','O Banco Palmas e a maioria dos bancos comunitários funcionam sob o registro do Instituto Palmas, que pode assinar contratos e convênios com governos e bancos.','marco legal lei cnpj juridico registro'],
+[89,'f','Quais eram os desafios para os dez anos seguintes?','Quatro: levar tecnologia aos negócios do bairro, criar um projeto ambiental que gere renda, reorganizar o centro de memória e criar um centro de finanças solidárias que um dia vire uma universidade popular.','futuro planos ambiental meio ambiente'],
+[90,'r','Algum banco comunitário já fechou?','Dois, até 2010: um no Piauí, onde a entidade local desistiu, e um no Ceará, desligado da rede por descumprir as regras.','fracasso faliu deu errado quebrou'],
+[91,'r','E se a comunidade não tiver uma associação organizada?','O instituto estimula a criação de uma. Nesse caso o processo fica mais lento, porque a comunidade precisa se organizar primeiro.','grupo organizacao criar banco'],
+[92,'p','Como a população participa do banco?','Pelo fórum do bairro, o FECOL, que se reunia toda quarta à noite com produtores, comerciantes, escolas, postos de saúde e consumidores, e que fiscaliza o banco. Também pelas assembleias da associação, pelo jornal e pela rádio comunitária.','participacao moradores decide forum reuniao voto'],
+[93,'o','O que o Banco Palmas tem a ver com economia solidária?','O banco é um exemplo dela. Não tem dono, reinveste as sobras em novos créditos, cobra juros baixos, liga produtores e consumidores e empresta com base na confiança.','solidaria lucro capitalismo'],
+[94,'m','Como aumentar a circulação da moeda no bairro?','Com campanhas educativas, aulas de educação financeira nas escolas e convencendo a prefeitura a fazer parte dos seus pagamentos em moeda social.','usar mais circular escola'],
+[95,'r','O Banco Palmas é o maior da rede?','Por volta de 2010, sim. Foi o primeiro banco comunitário do Brasil, e os que vieram depois foram adaptando o modelo à sua realidade.','primeiro maior tamanho'],
+[96,'f','O que a equipe faria diferente se começasse hoje?','Cuidaria melhor do controle dos empréstimos desde o início. O banco passou quase oito anos sem um programa de computador ou planilhas adequadas.','erro arrependimento aprendizado licao'],
+[97,'g','Por que o banco usava software proprietário?','O banco reconheceu a falha e decidiu migrar para software livre, que considera melhor e mais coerente com a economia solidária.','computador programa sistema tecnologia livre informatica'],
+[98,'p','Que outros projetos o banco oferece além dos serviços financeiros?','Vários: a Incubadora Feminina, para mulheres em situação de risco, um cursinho pré-vestibular, a Academia de Moda, o Bairro Escola de Trabalho, com estágio em negócios do bairro, a feira e a loja solidárias, um fundo para cultura e esporte, o jornal comunitário e a Cia. Bate-Palmas.','projetos sociais jovens mulheres cursos acoes'],
+[99,'g','Quais são os números do banco?','De 2007 a 2009, o Instituto Palmas fez 3.139 operações de crédito, emprestando cerca de R$ 4,1 milhões a 2.500 famílias. O crédito em reais passou de R$ 50 mil em 2005 para R$ 700 mil em 2009.','dados resultados estatisticas quanto movimenta'],
+[100,'r','Quem são os parceiros do banco?','Governos, universidades, ONGs, fundações e empresas, do Brasil e de fora. O banco defende as parcerias, desde que não perca a autonomia.','parcerias apoio apoiadores financiadores']
+];
+var STOP=' a o as os um uma uns umas de do da dos das e em no na nos nas para pra por que qual quais como com se ao aos ou ser ter tem foi sao mais ja nao sim ele ela eles elas isso esse essa este esta seu sua seus suas quem quando onde porque quanto quantos quantas eu voce me meu minha la ha sobre entre ate pelo pela muito muita sem so ';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function stem(t){if(t.length>4&&t.slice(-3)==='oes')return t.slice(0,-3)+'ao';if(t.length>3&&t.slice(-1)==='s')return t.slice(0,-1);return t;}
+function toks(s){return norm(s).split(/[^a-z0-9]+/).filter(function(t){return t.length>1&&STOP.indexOf(' '+t+' ')<0;}).map(stem);}
+function like(a,b){if(a===b)return true;var s=a.length<b.length?a:b,l=s===a?b:a;if(s.length>=5&&l.indexOf(s)===0)return true;return a.length>=7&&b.length>=7&&a.slice(0,7)===b.slice(0,7);}
+function has(list,t){for(var i=0;i<list.length;i++){if(like(list[i],t))return true;}return false;}
+var E=D.map(function(r){return{n:r[0],c:r[1],q:r[2],a:r[3],qt:toks(r[2]+' '+r[4]),at:toks(r[3])};});
+var box=document.getElementById('askbox'),out=document.getElementById('askout'),cats=document.getElementById('askcats');
+function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x;}
+function show(title,list,openFirst){
+  out.innerHTML='';
+  out.appendChild(el('p','found',title));
+  list.forEach(function(e,i){
+    var d=el('details','qa');if(openFirst&&i===0)d.open=true;
+    d.appendChild(el('summary','',e.q));
+    d.appendChild(el('p','',e.a));
+    d.appendChild(el('p','num','Pergunta '+e.n+' do livreto, em '+CATS[e.c]+'.'));
+    out.appendChild(d);
+  });
+}
+function start(){
+  out.innerHTML='';
+  out.appendChild(el('p','found','Escreva uma pergunta, escolha um assunto ou comece por uma destas:'));
+  var w=el('div','chips');
+  ['Como consigo palmas?','Quais são os juros?','Já falsificaram a moeda?'].forEach(function(t){
+    var b=el('button','',t);b.type='button';
+    b.addEventListener('click',function(){box.value=t;run();box.focus();});
+    w.appendChild(b);
+  });
+  out.appendChild(w);
+}
+function unpress(){cats.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+function run(){
+  unpress();
+  var q=toks(box.value).filter(function(t,i,arr){return arr.indexOf(t)===i;});
+  if(!box.value.trim()){start();return;}
+  var score=E.map(function(){return 0;});
+  q.forEach(function(t){
+    var st=E.map(function(e){return has(e.qt,t)?3:has(e.at,t)?1:0;});
+    var df=st.filter(function(s){return s>0;}).length;
+    if(!df)return;
+    var w=Math.log(1+E.length/df);
+    st.forEach(function(s,i){score[i]+=s*w;});
+  });
+  var top=Math.max.apply(null,score);
+  if(!q.length||top<=0){
+    out.innerHTML='';
+    out.appendChild(el('p','found','Não achei nenhuma pergunta parecida.'));
+    out.appendChild(el('p','','Tente outras palavras, como moeda, juros ou empréstimo, ou escolha um assunto acima.'));
+    return;
+  }
+  var list=E.map(function(e,i){return{e:e,s:score[i]};}).filter(function(x){return x.s>=top*0.45;}).sort(function(a,b){return b.s-a.s;}).slice(0,6).map(function(x){return x.e;});
+  show(list.length===1?'A pergunta mais parecida com a sua':'As '+list.length+' perguntas mais parecidas com a sua',list,true);
+}
+Object.keys(CATS).forEach(function(c){
+  var b=el('button','',CATS[c]);b.type='button';b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){
+    box.value='';unpress();b.setAttribute('aria-pressed','true');
+    var list=E.filter(function(e){return e.c===c;});
+    show(CATS[c]+': '+list.length+' perguntas',list,false);
+  });
+  cats.appendChild(b);
+});
+box.addEventListener('input',run);
+start();
+})();
+</script>
+</body>
+</html>
